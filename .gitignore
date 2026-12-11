@@ -1,13 +1,12 @@
-imagesc001/
+# Dataset files are distributed through Hugging Face.
+/imagesc[0-9][0-9][0-9]/
+/RoundaboutHD_Reid_subset/
+/Multi_CAM_Ground_Turth.txt
+/final_redict.json
+/layout.jpg
+/image.png
 
-imagesc002/
-
-imagesc003/
-
-imagesc004/
-
-RoundaboutHD_Reid_subset/
-
-*.txt
-
+# Raw videos, rendered videos, archives, and workbooks.
+*.mp4
+*.zip
 *.xlsx
