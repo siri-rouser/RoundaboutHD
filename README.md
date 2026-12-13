@@ -2,12 +2,6 @@
 
 [![Paper](http://img.shields.io/badge/paper-arXiv%3A2507.08729-B31B1B.svg)](https://arxiv.org/abs/2507.08729)
 
-**News(30/09/2025):**
-
-This paper is currently under reviewing by Journal of Intelligent Transportation Systems.
- 
- ---
-
 **RoundaboutHD** is a comprehensive, high-resolution multi-camera vehicle tracking (MCVT) dataset captured in a real-world roundabout scenario. It is designed to support the development and benchmarking of object detection, single-camera tracking (SCT), and multi-camera vehicle tracking (MCVT) algorithms in urban environments with nonlinear motion and frequent occlusions.
 
 <p align="center">
@@ -20,6 +14,8 @@ This paper is currently under reviewing by Journal of Intelligent Transportation
 (24/07/2025) The dataset is now available on Hugging Face[![dataset](https://img.shields.io/badge/dataset-HuggingFace-ffcc00.svg)](https://huggingface.co/datasets/yl4300/RoundaboutHD).
 
 (07/08/2025) The dataset is now available on [University of Bath Research Data Archive](https://researchdata.bath.ac.uk/1574/).
+
+(11/12/2026) The updated release corrects errors identified in the previous tracking annotations and includes revised single-camera and multi-camera ground truth. [Hugging Face release](https://huggingface.co/datasets/yl4300/RoundaboutHD/commit/69586625954a371cb6084279fad2300d2cb1a8a7)
 
 This repository hosts the documentation. Download and extract `RoundaboutHD.zip` from [Hugging Face](https://huggingface.co/datasets/yl4300/RoundaboutHD/tree/main) for the dataset files.
 
@@ -38,8 +34,6 @@ This makes RoundaboutHD a challenging yet realistic benchmark for evaluating veh
 ---
 
 ## Dataset Contents
-
-The tree shows the local layout with the full dataset present.
 
 ```
 RoundaboutHD/
@@ -66,31 +60,11 @@ RoundaboutHD/
 │   └── train_images/
 ├── Multi_CAM_Ground_Turth.txt
 ├── Vehicle_statistic.xlsx
-├── final_redict.json  # Generated SCT-to-MCVT ID mapping
+├── final_redict.json
 └── layout.jpg
 ```
 
-ReID filenames use `{track_id:04d}_cam{camera_id:02d}_{frame_index:06d}.jpg`, where `frame_index` is zero-based. See [README.txt](README.txt) for descriptions of the detection archives and vehicle workbook.
-
-### SCT-to-MCVT ID mapping
-
-`final_redict.json` is generated alongside `Multi_CAM_Ground_Turth.txt`. Look up the camera ID and then the local track ID, both as string keys. Each entry gives `ori_id`, the track ID in that camera's `SCT_GT.txt`, and `new_id`, the global vehicle ID used as `obj_id` in the MCVT ground truth. Tracks that belong to the same linked vehicle share a `new_id`. The mapping covers tracks with cross-camera links.
-
-For example, `mapping["1"]["14"]` is `{"ori_id": 14, "new_id": 1}`. Camera 1's SCT track 14 maps to MCVT vehicle 1.
-
-### Camera calibration
-
-Each camera's `geo-mapping/` directory contains the fitting configuration (`cam0X.yaml`), fitted parameters (`cam0X_fitted_cam.json`), and diagnostic, top-view, and trace images. The YAML stores the pixel and GPS coordinates under `landmarks`.
-
-To refit camera 1, extract a full-resolution still and run the fitting tool from the dataset root. This example assumes the labelling tool is checked out next to `RoundaboutHD` and its dependencies are installed.
-
-```bash
-ffmpeg -i imagesc001/video.mp4 -frames:v 1 -update 1 imagesc001/geo-mapping/cam01_frame.jpg
-python ../multi_camera_tracking_labelling_tool/geo-mapping/autocameratransform.py \
-  imagesc001/geo-mapping/cam01.yaml --camera-name cam01
-```
-
-If you use a different still, set `image_path` in the YAML to its path. Relative paths resolve from the directory where you run the command.
+See [README.txt](README.txt) for file descriptions.
 
 ---
 

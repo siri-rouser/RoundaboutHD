@@ -31,7 +31,7 @@ RoundaboutHD/
 │   └── train_images/
 ├── Multi_CAM_Ground_Turth.txt
 ├── Vehicle_statistic.xlsx
-├── final_redict.json  # Generated SCT-to-MCVT ID mapping
+├── final_redict.json
 └── layout.jpg
 ```
 
@@ -51,11 +51,16 @@ RoundaboutHD/
     world-coordinate fields are set to -1 in the shipped file.
 
 - final_redict.json
-    Generated alongside Multi_CAM_Ground_Turth.txt. Look up the camera ID and
-    then the local track ID, both as string keys. The ori_id field is the local
-    SCT track ID, and new_id is the global vehicle ID (obj_id) in the MCVT ground
-    truth. The mapping covers tracks with cross-camera links. For example,
-    camera "1", track "14" maps to {"ori_id": 14, "new_id": 1}.
+    Maps local track IDs (ori_id) to global vehicle IDs (new_id). Entries are
+    grouped by camera ID and keyed by local track ID.
+
+    For example, track 14 from camera 1 maps to global vehicle 1.
+
+    {
+      "1": {
+        "14": {"ori_id": 14, "new_id": 1}
+      }
+    }
 
 - RoundaboutHD_Reid_subset/
     Contains query, test, and train image sets for image-based vehicle ReID.
@@ -82,10 +87,19 @@ RoundaboutHD/
 
 - imagesc00X/geo-mapping/
     Camera fitting inputs (cam0X.yaml), fitted parameters (cam0X_fitted_cam.json),
-    and diagnostic, top-view, and trace images. The fitting tool uses the
-    CameraTransform Python package [1]. To refit a camera, supply a full-resolution
-    still frame via the YAML's image_path and pass the YAML path to
-    autocameratransform.py in the Multi-Camera Tracking Labelling Tool.
+    and diagnostic, top-view, and trace images. The YAML pairs pixel and GPS
+    coordinates under landmarks. The fitting tool uses CameraTransform [1].
+
+    To refit camera 1, run these commands from the dataset root with the
+    Multi-Camera Tracking Labelling Tool checked out next to RoundaboutHD and
+    its dependencies installed.
+
+    ffmpeg -i imagesc001/video.mp4 -frames:v 1 -update 1 imagesc001/geo-mapping/cam01_frame.jpg
+    python ../multi_camera_tracking_labelling_tool/geo-mapping/autocameratransform.py \
+      imagesc001/geo-mapping/cam01.yaml --camera-name cam01
+
+    To use a different still, update image_path in the YAML. Relative paths
+    resolve from the working directory.
 
 - imagesc00X/video.mp4
     Original synchronized video files for each camera.
